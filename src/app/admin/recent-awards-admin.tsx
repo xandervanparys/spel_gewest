@@ -75,19 +75,29 @@ export function RecentAwardsAdmin({ awards, chiros }: Props) {
           {filtered.map((a) => {
             const positive = a.points >= 0;
             return (
-              <li key={a.id} className="flex items-center gap-3 py-3">
+              <li
+                key={a.id}
+                className="grid grid-cols-[auto_minmax(0,1fr)_auto_auto] items-center gap-2.5 py-3 sm:gap-3"
+              >
                 <ChiroAvatar
                   name={a.chiro.name}
                   imageUrl={a.chiro.image_url}
                   size={36}
                 />
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm">
+                <div className="min-w-0">
+                  {/* Mobile: chiro and task stacked. Desktop: inline. */}
+                  <p className="truncate text-sm font-bold sm:hidden">
+                    {a.chiro.name}
+                  </p>
+                  <p className="truncate text-xs text-foreground/80 sm:hidden">
+                    {a.task}
+                  </p>
+                  <p className="hidden truncate text-sm sm:block">
                     <span className="font-bold">{a.chiro.name}</span>{" "}
                     <span className="text-muted-foreground">·</span>{" "}
                     <span>{a.task}</span>
                   </p>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="truncate text-[11px] text-muted-foreground sm:text-xs">
                     {timeAgoNL(a.created_at)}
                     {a.note ? ` · ${a.note}` : ""}
                   </p>
